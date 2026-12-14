@@ -128,7 +128,7 @@ class ArchiprevaleatSyncService
         if ($this->numeric($row['YEARS_HIV_TSA'] ?? null) !== null) {
             $anniHiv = round(abs($this->numeric($row['YEARS_HIV_TSA'])), 2);
         } elseif ($visitDate && $dataHiv && $visitDate->gte($dataHiv)) {
-            $anniHiv = round($visitDate->diffInDays($dataHiv) / 365.25, 2);
+            $anniHiv = round($dataHiv->diffInDays($visitDate) / 365.25, 2);
         }
 
         $inizioArv = ! empty($row['Trattamentonuovodal']) ? Carbon::parse($row['Trattamentonuovodal']) : (! empty($row['INIZIO_ARV']) ? Carbon::parse($row['INIZIO_ARV']) : null);
@@ -137,7 +137,7 @@ class ArchiprevaleatSyncService
         if ($this->numeric($row['YEARS_ARV_TSA'] ?? null) !== null) {
             $anniTarv = round(abs($this->numeric($row['YEARS_ARV_TSA'])), 2);
         } elseif ($visitDate && $inizioArv && $visitDate->gte($inizioArv)) {
-            $anniTarv = round($visitDate->diffInDays($inizioArv) / 365.25, 2);
+            $anniTarv = round($inizioArv->diffInDays($visitDate) / 365.25, 2);
         }
 
         $aids = ((! empty($row['p_stadiocdc']) && strtoupper($row['p_stadiocdc']) === 'C') || ! empty($row['D_AIDS'])) ? 1 : 0;
